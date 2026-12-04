@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import sys
+
 from PySide6.QtCore import QByteArray
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtSvg import QSvgRenderer
@@ -11,9 +13,18 @@ TRAY_ICON_SVG = b"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 <circle cx="32" cy="32" r="27" fill="url(#g)"/><circle cx="32" cy="32" r="8" fill="#fff"/>
 </svg>"""
 
+# macOS menu bar icons must be monochrome template images: only the alpha
+# channel matters and the system tints them for light/dark menu bars.
+TEMPLATE_ICON_SVG = b"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="24" fill="none" stroke="#000" stroke-width="6"/>
+<circle cx="32" cy="32" r="9" fill="#000"/>
+</svg>"""
 
-def tray_icon() -> QIcon:
-    renderer = QSvgRenderer(QByteArray(TRAY_ICON_SVG))
+
+def tray_icon(template: bool | None = None) -> QIcon:
+    if template is None:
+        template = sys.platform == "darwin"
+    renderer = QSvgRenderer(QByteArray(TEMPLATE_ICON_SVG if template else TRAY_ICON_SVG))
     icon = QIcon()
     for size in (16, 20, 24, 32, 48, 64):
         pixmap = QPixmap(size, size)
@@ -22,6 +33,7 @@ def tray_icon() -> QIcon:
         renderer.render(painter)
         painter.end()
         icon.addPixmap(pixmap)
+    icon.setIsMask(template)
     return icon
 
 

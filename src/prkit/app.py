@@ -347,7 +347,7 @@ def create_application(arguments: Sequence[str] | None = None) -> QApplication:
     app = QApplication(list(arguments) if arguments is not None else sys.argv)
     app.setOrganizationName("prkit")
     app.setApplicationName("簡報瑞士刀")
-    app.setWindowIcon(tray_icon())
+    app.setWindowIcon(tray_icon(template=False))
     app.setQuitOnLastWindowClosed(False)
     set_qt_language(app, SettingsStore().load().language)
     return app

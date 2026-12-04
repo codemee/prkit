@@ -16,7 +16,7 @@ The Qt application uses the PRKit tray SVG as its global window icon. Startup me
 
 macOS has no public API that lets a background application replace the system cursor across applications. The spotlight therefore uses a transparent Qt tool window that follows `QCursor`. The native Cocoa window applies these additional constraints:
 
-- `NSFloatingWindowLevel`: above normal application windows but below the menu bar and pop-up menus.
+- `NSPopUpMenuWindowLevel + 1`: above normal application windows, the menu bar and pop-up menus, so the spotlight stays visible when the cursor is over a menu (the window remains click-through).
 - `NSWindowStyleMaskNonactivatingPanel` and `WA_ShowWithoutActivating`: showing the overlay does not make it the key window.
 - `hidesOnDeactivate = false`: the overlay remains visible when another application becomes active.
 - Shadows, borders, and opaque backgrounds are disabled, and all mouse events are ignored.

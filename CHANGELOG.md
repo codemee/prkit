@@ -1,5 +1,12 @@
 # Changelog / 版本紀錄
 
+## [0.3.6] - 2026-12-04
+
+- macOS 選單列圖示改為單色範本圖示（圓環加圓點），會依淺色／深色選單列自動著色；Windows 與 Linux 維持彩色圖示。
+- macOS 的聚光燈等覆蓋層提高到選單列與彈出選單之上，游標移到選單上時聚光燈不再被遮住。
+- Use a monochrome template icon (ring and dot) for the macOS menu bar so it follows light and dark menu bars; Windows and Linux keep the colored icon.
+- Raise macOS overlays above the menu bar and pop-up menus so the spotlight is no longer hidden under menus.
+
 ## [0.3.5] - 2026-11-10
 
 - 在設定面板頂部加入程式名稱與版本標籤，系統匣圖示的提示文字也顯示版本編號。
@@ -102,6 +109,7 @@ Earlier releases are listed on [GitHub Releases](https://github.com/codemee/prki
 
 [0.2.0]: https://github.com/codemee/prkit/compare/v0.1.1...v0.2.0
 [0.2.1]: https://github.com/codemee/prkit/compare/v0.2.0...v0.2.1
+[0.3.6]: https://github.com/codemee/prkit/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/codemee/prkit/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/codemee/prkit/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/codemee/prkit/compare/v0.3.2...v0.3.3

@@ -16,7 +16,7 @@ Qt 應用程式全域視窗圖示使用與系統匣相同的 PRKit SVG；所有�
 
 macOS 沒有支援背景程式跨應用程式替換系統游標的公開 API，因此聚光燈使用透明 Qt 工具視窗跟隨 `QCursor`。Cocoa 原生視窗另套用以下限制：
 
-- `NSFloatingWindowLevel`：高於一般應用程式，低於選單列與彈出選單。
+- `NSPopUpMenuWindowLevel + 1`：高於一般應用程式、選單列與彈出選單，讓聚光燈在游標移到選單上時仍可見（視窗仍可穿透點擊）。
 - `NSWindowStyleMaskNonactivatingPanel` 與 `WA_ShowWithoutActivating`：顯示時不成為 key window。
 - `hidesOnDeactivate = false`：切換應用程式後仍維持顯示。
 - 關閉陰影、邊框及不透明背景，並忽略所有滑鼠事件。

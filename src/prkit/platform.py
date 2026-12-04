@@ -37,14 +37,14 @@ def make_window_click_through(widget: QWidget) -> None:
 
 
 def configure_overlay_level(widget: QWidget) -> None:
-    """Keep macOS overlays above apps but below the menu bar and popup menus."""
+    """Keep macOS overlays above apps, the menu bar and popup menus (still click-through)."""
     if sys.platform != "darwin":
         return
     try:
         import objc
         from AppKit import (
             NSColor,
-            NSFloatingWindowLevel,
+            NSPopUpMenuWindowLevel,
             NSWindowAnimationBehaviorNone,
             NSWindowCollectionBehaviorCanJoinAllSpaces,
             NSWindowCollectionBehaviorFullScreenAuxiliary,
@@ -56,7 +56,7 @@ def configure_overlay_level(widget: QWidget) -> None:
             return
         native_view = objc.objc_object(c_void_p=int(widget.winId()))
         native_window = native_view.window()
-        native_window.setLevel_(NSFloatingWindowLevel)
+        native_window.setLevel_(NSPopUpMenuWindowLevel + 1)
         native_window.setHidesOnDeactivate_(False)
         native_window.setAnimationBehavior_(NSWindowAnimationBehaviorNone)
         native_window.setHasShadow_(False)
