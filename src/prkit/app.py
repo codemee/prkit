@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 
 from prkit import autostart
 from prkit.capslock import CapsLockMonitor
-from prkit.icon import tray_icon
+from prkit.icon import app_icon
 from prkit.input_source import InputSourceMonitor
 from prkit.keyboard import KeyboardMonitor
 from prkit.language import effective_language, set_qt_language, tr
@@ -347,7 +347,7 @@ def create_application(arguments: Sequence[str] | None = None) -> QApplication:
     app = QApplication(list(arguments) if arguments is not None else sys.argv)
     app.setOrganizationName("prkit")
     app.setApplicationName("簡報瑞士刀")
-    app.setWindowIcon(tray_icon(template=False))
+    app.setWindowIcon(app_icon())
     app.setQuitOnLastWindowClosed(False)
     set_qt_language(app, SettingsStore().load().language)
     return app

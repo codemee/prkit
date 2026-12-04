@@ -10,7 +10,7 @@
 
 主程式在建立系統匣前，以 Qt `QLockFile` 鎖住目前使用者的本機應用程式資料目錄；所有安裝位置共用鎖路徑。重複啟動會提示已有實例並結束，權限或 I/O 錯誤則顯示錯誤且不繼續。鎖隨主程式生命週期釋放，意外退出後由 Qt 辨識並清除過期鎖；游標 watchdog 與打包 smoke test 不進入主程式入口，因此不取得這把鎖。
 
-Qt 應用程式全域視窗圖示使用與系統匣相同的 PRKit SVG；所有啟動提示交談窗再明確指定此圖示作為標題列圖示。提示使用精簡的自訂 `QDialog`，以 20 px 狀態標記、置中對齊的文字及扁平按鈕取代預設的大型訊息圖示。交談窗依字寬計算尺寸並固定寬高，長訊息在限定寬度內換行，避免視窗被意外放大。系統匣警告通知也傳入 PRKit 圖示，讓訊息來源一致。
+Qt 應用程式全域視窗圖示在 Windows／Linux 使用與系統匣相同的 PRKit SVG；macOS 使用與 `.icns` 相同、帶有標準圓角方塊底板（1024 畫布中佔 824 px）的圖示，確保執行前後 Dock 圖示大小一致並與系統 App 風格相符，選單列則使用單色範本圖示。所有啟動提示交談窗再明確指定此圖示作為標題列圖示。提示使用精簡的自訂 `QDialog`，以 20 px 狀態標記、置中對齊的文字及扁平按鈕取代預設的大型訊息圖示。交談窗依字寬計算尺寸並固定寬高，長訊息在限定寬度內換行，避免視窗被意外放大。系統匣警告通知也傳入 PRKit 圖示，讓訊息來源一致。
 
 ## macOS 聚光燈與覆蓋層
 
@@ -89,7 +89,7 @@ Qt 內建的色彩選擇視窗使用 `qtbase_zh_TW.qm` 翻譯；啟動及切換�
 
 ## 桌面打包
 
-`desktop/PRKit.spec` 使用 PyInstaller 將 Python、Qt 與平台相依套件一起打包：Windows 使用 onedir 資料夾並以 ZIP 散布，避免每次啟動都解壓；macOS 使用 App bundle，設定固定 bundle ID `com.codemee.prkit`、版本與 `LSUIElement`，維持僅選單列顯示的行為，並以 `CFBundleLocalizations` 宣告英文、繁體中文與簡體中文。圖示由既有 SVG 在雲端轉成 ICO／ICNS；macOS App 使用 ad-hoc 簽章，經 `ditto` 複製後，以 `hdiutil` 建立包含 App 與 Applications 捷徑的壓縮唯讀 DMG。
+`desktop/PRKit.spec` 使用 PyInstaller 將 Python、Qt 與平台相依套件一起打包：Windows 使用 onedir 資料夾並以 ZIP 散布，避免每次啟動都解壓；macOS 使用 App bundle，設定固定 bundle ID `com.codemee.prkit`、版本與 `LSUIElement`，維持僅選單列顯示的行為，並以 `CFBundleLocalizations` 宣告英文、繁體中文與簡體中文。圖示由既有 SVG 在雲端轉成 ICO／ICNS（macOS 的 ICNS 含圓角方塊底板與陰影）；macOS App 使用 ad-hoc 簽章，經 `ditto` 複製後，以 `hdiutil` 建立包含 App 與 Applications 捷徑的壓縮唯讀 DMG。
 
 Windows EXE 以 `--cursor-watchdog` 模式啟動另一個獨立程序；入口在載入 Qt 前先分流，因此不會開啟第二個 GUI。子程序保留 `PYINSTALLER_RESET_ENVIRONMENT=1`，確保它能在主程式異常退出後獨立運作；資料夾版共用磁碟上的 `_internal`，不會再次解壓。父程序等待就緒事件（最多 30 秒），確認 watchdog 已開啟父程序／停止事件控制代碼後，才允許啟用聚光燈。啟動時若聚光燈設定為啟用，這段等待在背景執行，Qt 主執行緒可先處理系統匣；使用者期間取消啟用或結束時會停止多餘的 watchdog。停止時通知並等待 watchdog 退出；初始化失敗會清理控制代碼。從 Python 安裝時仍支援同環境的 console-script helper 或 `python -m prkit.cursor_watchdog`。PyInstaller 明確收集 `pynput` 的動態 Windows 後端。
 

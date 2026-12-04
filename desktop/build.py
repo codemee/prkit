@@ -22,7 +22,7 @@ def make_icons() -> None:
     from PySide6.QtGui import QGuiApplication, QImage, QPainter
     from PySide6.QtSvg import QSvgRenderer
 
-    from prkit.icon import TRAY_ICON_SVG
+    from prkit.icon import TRAY_ICON_SVG, macos_app_icon_image
 
     app = QGuiApplication.instance() or QGuiApplication([])
     renderer = QSvgRenderer(QByteArray(TRAY_ICON_SVG))
@@ -43,9 +43,12 @@ def make_icons() -> None:
     else:
         iconset = assets / "PRKit.iconset"
         iconset.mkdir(exist_ok=True)
+        # macOS icons carry their own squircle plate, like system apps.
         for size in (16, 32, 128, 256, 512):
-            save(size, iconset / f"icon_{size}x{size}.png")
-            save(size * 2, iconset / f"icon_{size}x{size}@2x.png")
+            for scale, suffix in ((1, ""), (2, "@2x")):
+                path = iconset / f"icon_{size}x{size}{suffix}.png"
+                if not macos_app_icon_image(size * scale).save(str(path)):
+                    raise RuntimeError(f"Could not write icon: {path}")
         subprocess.run(
             ["iconutil", "--convert", "icns", str(iconset), "--output", str(assets / "PRKit.icns")],
             check=True,

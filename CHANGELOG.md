@@ -1,5 +1,12 @@
 # Changelog / 版本紀錄
 
+## [0.3.7] - 2026-12-04
+
+- macOS 應用程式圖示改用與系統 App 一致的圓角方塊底板與陰影，不再以滿版圖案呈現而顯得過大。
+- 執行中的 Dock 圖示與打包的 `.icns` 使用同一張圖，圖示大小不會因是否執行而改變。
+- Give the macOS app icon a standard squircle plate and shadow so it matches system apps instead of appearing oversized.
+- Use the same artwork for the running Dock icon and the packaged `.icns` so the size no longer changes when the app launches.
+
 ## [0.3.6] - 2026-12-04
 
 - macOS 選單列圖示改為單色範本圖示（圓環加圓點），會依淺色／深色選單列自動著色；Windows 與 Linux 維持彩色圖示。
@@ -109,6 +116,7 @@ Earlier releases are listed on [GitHub Releases](https://github.com/codemee/prki
 
 [0.2.0]: https://github.com/codemee/prkit/compare/v0.1.1...v0.2.0
 [0.2.1]: https://github.com/codemee/prkit/compare/v0.2.0...v0.2.1
+[0.3.7]: https://github.com/codemee/prkit/compare/v0.3.6...v0.3.7
 [0.3.6]: https://github.com/codemee/prkit/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/codemee/prkit/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/codemee/prkit/compare/v0.3.3...v0.3.4
