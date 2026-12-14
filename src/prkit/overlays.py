@@ -192,7 +192,7 @@ class CapsLockOverlay(OverlayWindow):
         self._drag_offset: QPoint | None = None
         self.setFixedSize(144, 40)
         self.setToolTip("拖曳以移動狀態提示")
-        self.setCursor(Qt.CursorShape.SizeAllCursor)
+        self.setCursor(Qt.CursorShape.OpenHandCursor)
         font = QFont()
         font.setPointSize(11)
         font.setBold(True)
