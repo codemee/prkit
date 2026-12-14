@@ -6,6 +6,7 @@
 - Fix the keystroke overlay showing a missing-glyph box for the letter in Ctrl+letter shortcuts such as Ctrl+A on Windows.
 - 修正在 macOS 26 啟動時，Caps Lock 提示框的四向箭頭游標造成程式崩潰的問題，改用張開的手形游標提示可拖曳。
 - Fix a crash on launch on macOS 26 caused by the four-way arrow cursor on the Caps Lock overlay; it now uses an open-hand cursor to indicate it can be dragged.
+
 ## [0.3.7] - 2026-12-04
 
 - macOS 應用程式圖示改用與系統 App 一致的圓角方塊底板與陰影，不再以滿版圖案呈現而顯得過大。
