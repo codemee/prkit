@@ -78,6 +78,13 @@ def key_label(key: object) -> str:
     if char is not None:
         if char == " ":
             return "Space"
+        if len(char) == 1 and (ord(char) < 32 or ord(char) == 127):
+            # Ctrl+字母 時 Windows 會送出控制字元（如 Ctrl+A → \x01），改由 vk 或位移還原。
+            vk = getattr(key, "vk", None)
+            if vk is not None and (0x30 <= vk <= 0x39 or 0x41 <= vk <= 0x5A):
+                return chr(vk)
+            if 1 <= ord(char) <= 26:
+                return chr(ord(char) + 64)
         return char.upper() if len(char) == 1 and char.isalpha() else char
     text = str(key)
     if text.startswith("Key."):

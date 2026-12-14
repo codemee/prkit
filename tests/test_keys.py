@@ -16,6 +16,12 @@ def test_formats_special_and_character_keys() -> None:
     assert key_label(FakeKey(char=" ", vk=32)) == "Space"
 
 
+def test_control_characters_use_virtual_key_letter() -> None:
+    assert key_label(FakeKey(char="\x01", vk=65)) == "A"
+    assert key_label(FakeKey(char="\x01")) == "A"
+    assert key_label(FakeKey(char="\x1a", vk=90)) == "Z"
+
+
 def test_chord_orders_modifiers_and_ignores_repeat() -> None:
     tracker = KeyChordTracker()
     ctrl = FakeKey(name="ctrl_l")

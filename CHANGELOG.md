@@ -1,5 +1,9 @@
 # Changelog / 版本紀錄
 
+## [0.3.8] - 2026-12-14
+
+- 修正在 Windows 按 Ctrl+字母（例如 Ctrl+A）時，按鍵提示的字母顯示成方框的問題，現在會正確顯示為 Ctrl + A。
+- Fix the keystroke overlay showing a missing-glyph box for the letter in Ctrl+letter shortcuts such as Ctrl+A on Windows.
 ## [0.3.7] - 2026-12-04
 
 - macOS 應用程式圖示改用與系統 App 一致的圓角方塊底板與陰影，不再以滿版圖案呈現而顯得過大。
@@ -116,6 +120,7 @@ Earlier releases are listed on [GitHub Releases](https://github.com/codemee/prki
 
 [0.2.0]: https://github.com/codemee/prkit/compare/v0.1.1...v0.2.0
 [0.2.1]: https://github.com/codemee/prkit/compare/v0.2.0...v0.2.1
+[0.3.8]: https://github.com/codemee/prkit/compare/v0.3.7...v0.3.8
 [0.3.7]: https://github.com/codemee/prkit/compare/v0.3.6...v0.3.7
 [0.3.6]: https://github.com/codemee/prkit/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/codemee/prkit/compare/v0.3.4...v0.3.5
